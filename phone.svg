@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'>
+  <defs>
+    <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0' stop-color='#34d399'/>
+      <stop offset='1' stop-color='#6ea8fe'/>
+    </linearGradient>
+  </defs>
+  <rect width='400' height='300' fill='#0f1730'/>
+
+  <rect x='145' y='30' width='110' height='220' rx='22' fill='url(#g)'/>
+  <rect x='155' y='48' width='90' height='184' rx='12' fill='#0b1020' opacity='.75'/>
+  <circle cx='200' cy='243' r='6' fill='#0b1020'/>
+  <text x='200' y='278' text-anchor='middle' fill='#9aa6c4'
+        font-family='Segoe UI, Arial' font-size='18'>Смартфон</text>
+</svg>

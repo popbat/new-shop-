@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('index') }}">← Назад в каталог</a>
+<div class="product-page">
+    <div class="product-image">
+        <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+    </div>
+    <div class="product-info">
+        <h1>{{ product.name }}</h1>
+        <p><span class="cat">{{ product.category }}</span></p>
+        <p class="price">{{ product.price }} ₽</p>
+        <p>{{ product.description }}</p>
+
+        {% if specs %}
+            <h2 class="specs-title">Характеристики</h2>
+            <table class="specs">
+                {% for s in specs %}
+                    <tr><th>{{ s.name }}</th><td>{{ s.value }}</td></tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+
+        <a class="btn" href="{{ url_for('cart_add', pid=product.id) }}">Добавить в корзину</a>
+        <a class="btn btn-secondary" href="{{ url_for('edit_product', pid=product.id) }}">Редактировать</a>
+    </div>
+</div>
+{% endblock %}

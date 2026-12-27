@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+{% if items %}
+<table class="cart">
+    <tr><th>Товар</th><th>Кол-во</th><th>Сумма</th><th></th></tr>
+    {% for it in items %}
+        <tr>
+            <td>{{ it.product.name }}</td>
+            <td>{{ it.qty }}</td>
+            <td>{{ it.sum }} ₽</td>
+            <td><a href="{{ url_for('cart_remove', pid=it.product.id) }}">Удалить</a></td>
+        </tr>
+    {% endfor %}
+    <tr>
+        <td colspan="2"><b>Итого:</b></td>
+        <td><b>{{ total }} ₽</b></td>
+        <td></td>
+    </tr>
+</table>
+<a href="{{ url_for('cart_clear') }}">Очистить корзину</a>
+{% else %}
+<p>Корзина пуста.</p>
+{% endif %}
+{% endblock %}

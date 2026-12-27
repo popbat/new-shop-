@@ -1,0 +1,419 @@
+:root {
+    --bg: #0b1020;
+    --surface: rgba(255, 255, 255, 0.06);
+    --surface-strong: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #e6eaf5;
+    --muted: #9aa6c4;
+    --accent: #6ea8fe;
+    --accent-2: #a78bfa;
+    --danger: #f87171;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(900px 600px at 10% -10%, rgba(110, 168, 254, 0.25), transparent 60%),
+        radial-gradient(700px 500px at 90% 0%, rgba(167, 139, 250, 0.2), transparent 55%),
+        var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 28px;
+    background: rgba(11, 16, 32, 0.7);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+
+header .logo {
+    color: #fff;
+    font-weight: 800;
+    font-size: 20px;
+    text-decoration: none;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+header nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+}
+
+header nav a:hover {
+    color: #fff;
+    background: var(--surface-strong);
+}
+
+main {
+    width: 100%;
+    max-width: 1160px;
+    margin: 32px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 0 0 20px;
+    font-weight: 800;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.filters input,
+.filters select {
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(110, 168, 254, 0.2);
+}
+
+.filters button {
+    padding: 10px 18px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #0b1020;
+    font-weight: 700;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.filters a {
+    padding: 10px 14px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(110, 168, 254, 0.5);
+    background: var(--surface-strong);
+}
+
+.card-img {
+    display: block;
+    margin: -6px -6px 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.25);
+    aspect-ratio: 4 / 3;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.card:hover .card-img img {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.card h3 a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.card h3 a:hover {
+    color: var(--accent);
+}
+
+.card .cat {
+    display: inline-block;
+    align-self: flex-start;
+    margin: 0 0 12px;
+    padding: 3px 10px;
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(110, 168, 254, 0.12);
+    border: 1px solid rgba(110, 168, 254, 0.25);
+    border-radius: 999px;
+}
+
+.card .price {
+    margin: auto 0 14px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.btn {
+    display: inline-block;
+    text-align: center;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #0b1020;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    filter: brightness(1.08);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    margin-left: 8px;
+}
+
+.flash {
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #a7f3d0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.flash p { margin: 0; }
+
+table.cart {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+table.cart th,
+table.cart td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+table.cart th {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+table.cart td a {
+    color: var(--danger);
+    text-decoration: none;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 440px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.admin-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.admin-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.admin-form button {
+    padding: 11px 16px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #0b1020;
+    font-weight: 700;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.product-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+
+.product-image img {
+    width: 100%;
+    display: block;
+    border-radius: 14px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.product-info .price {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    margin: 10px 0 16px;
+}
+
+.specs-title {
+    font-size: 18px;
+    margin: 22px 0 10px;
+    font-weight: 700;
+}
+
+table.specs {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+table.specs th,
+table.specs td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    text-align: left;
+}
+
+table.specs tr:last-child th,
+table.specs tr:last-child td {
+    border-bottom: 0;
+}
+
+table.specs th {
+    width: 45%;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+table.specs td {
+    color: var(--text);
+}
+
+/* ===== ссылка «назад» ===== */
+main > a {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+main > a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    background: rgba(11, 16, 32, 0.6);
+}
+
+@media (max-width: 720px) {
+    .product-page {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 18px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}

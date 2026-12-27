@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Каталог{% endblock %}
+{% block content %}
+<h1>Каталог товаров</h1>
+<form method="get" class="filters">
+    <input type="text" name="q" value="{{ q }}" placeholder="Поиск по названию...">
+    <select name="cat">
+        <option value="">Все категории</option>
+        {% for c in categories %}
+            <option value="{{ c }}" {% if c == cat %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Найти</button>
+    <a href="{{ url_for('index') }}">Сбросить</a>
+</form>
+<p>Найдено товаров: {{ products|length }}</p>
+<div class="grid">
+    {% for p in products %}
+        <div class="card">
+            <a href="{{ url_for('product', pid=p.id) }}" class="card-img">
+                <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}">
+            </a>
+            <h3><a href="{{ url_for('product', pid=p.id) }}">{{ p.name }}</a></h3>
+            <p class="cat">{{ p.category }}</p>
+            <p class="price">{{ p.price }} ₽</p>
+            <a class="btn" href="{{ url_for('cart_add', pid=p.id) }}">В корзину</a>
+        </div>
+    {% else %}
+        <p>Ничего не найдено.</p>
+    {% endfor %}
+</div>
+{% endblock %}

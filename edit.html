@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Редактировать — {{ product.name }}{% endblock %}
+{% block content %}
+<h1>Редактировать товар</h1>
+<form method="post" class="admin-form">
+    <label>Название <input type="text" name="name" value="{{ product.name }}" required></label>
+    <label>Цена, ₽ <input type="number" name="price" value="{{ product.price }}" required></label>
+    <label>Категория
+        <select name="category" required>
+            {% for c in categories %}
+                <option value="{{ c }}" {% if c == product.category %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Описание <textarea name="description">{{ product.description }}</textarea></label>
+    <label>Путь к картинке <input type="text" name="image" value="{{ product.image }}"></label>
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}
